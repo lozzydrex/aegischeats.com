@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AEGIS CHEAT</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent;}
+body{background-color:#000;color:#fff;min-height:100vh;overflow-x:hidden;background-image:radial-gradient(circle at 50% 15%,rgba(255,255,255,.12) 0%,transparent 45%),radial-gradient(circle at 20% 70%,rgba(255,255,255,.05) 0%,transparent 35%),radial-gradient(circle at 85% 85%,rgba(255,255,255,.07) 0%,transparent 40%);background-attachment:fixed;}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(#ffffff 1px,transparent 1px);background-size:90px 90px;opacity:.1;pointer-events:none;z-index:0;}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.app-container{max-width:460px;margin:0 auto;padding:16px;position:relative;z-index:1;}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;gap:6px;}
+.nav-link{color:#e0e0e0;font-size:13.5px;font-weight:600;background:#121212;border:1px solid #2a2a2a;padding:8px 10px;border-radius:10px;cursor:pointer;white-space:nowrap;}
+.menu-btn{background:#121212;border:1px solid #333;color:#fff;padding:8px 12px;border-radius:10px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;}
+.menu-btn:active{background:#222;}
+.auth-view{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 40px;}
+.avatar-circle{width:215px;height:215px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 45px rgba(255,255,255,.22),inset 0 0 0 2px #333;overflow:hidden;padding:10px;}
+.avatar-circle svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 14px rgba(255,255,255,.55));}
+.subtitle{color:#888;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px;}
+.hero-title{font-size:48px;font-weight:800;letter-spacing:2px;color:#fff;text-shadow:0 0 25px rgba(255,255,255,.35);margin-bottom:8px;line-height:1;}
+.hero-desc{color:#b0b0b0;font-size:14px;line-height:1.45;max-width:310px;margin-bottom:18px;}
+.auth-tabs{display:flex;width:100%;background:#0d0d0d;border:1px solid #262626;border-radius:12px;padding:4px;margin-bottom:16px;gap:4px;}
+.auth-tab{flex:1;padding:10px 6px;border-radius:9px;border:none;background:transparent;color:#888;font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:.2s;}
+.auth-tab.active{background:#fff;color:#000;}
+.auth-form{width:100%;display:flex;flex-direction:column;gap:10px;text-align:left;}
+.field-label{font-size:11px;font-weight:700;text-transform:uppercase;color:#888;letter-spacing:.8px;margin-bottom:-4px;padding-left:2px;}
+.input-field{width:100%;background:#0d0d0d;border:1px solid #2a2a2a;color:#fff;padding:14px 15px;border-radius:12px;font-size:15px;outline:none;}
+.input-field:focus{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.15);}
+.auth-error{color:#ff6b6b;font-size:13px;font-weight:600;min-height:18px;text-align:left;padding:0 4px;display:none;}
+.btn{width:100%;padding:15px;border-radius:12px;font-size:14px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:.15s;text-align:center;text-transform:uppercase;border:none;margin-top:4px;}
+.btn-primary{background:#fff;color:#000;box-shadow:0 0 20px rgba(255,255,255,.22);}
+.btn-primary:active{background:#dcdcdc;transform:scale(.99);}
+.dashboard-view{display:none;flex-direction:column;gap:16px;padding-bottom:96px;}
+.card{background:rgba(12,12,12,.9);border:1px solid #262626;border-radius:18px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.7);}
+.product-header{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:18px;}
+.product-icon{width:84px;height:84px;background:#000;border:1px solid #2c2c2c;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:38px;font-weight:900;color:#fff;}
+.product-title{font-size:24px;font-weight:800;letter-spacing:1px;color:#fff;margin-bottom:8px;}
+.product-sub{font-size:13px;color:#999;line-height:1.45;margin-bottom:16px;}
+.section-label{font-size:11px;font-weight:700;letter-spacing:1px;color:#888;text-transform:uppercase;margin-bottom:10px;}
+.tier-list{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.tier-item{background:#0e0e0e;border:1px solid #2a2a2a;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s;}
+.tier-item.selected{border-color:#fff;background:#181818;box-shadow:0 0 14px rgba(255,255,255,.12);}
+.tier-info h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:3px;}
+.tier-info p{font-size:12px;color:#888;}
+.tier-price{font-size:15px;font-weight:800;color:#fff;white-space:nowrap;}
+.price-summary{margin-bottom:14px;}
+.price-summary .label{font-size:11px;color:#888;text-transform:uppercase;font-weight:700;display:block;margin-bottom:4px;}
+.price-summary .value{font-size:26px;font-weight:800;color:#fff;}
+.stats-row{display:flex;justify-content:space-between;margin-bottom:14px;}
+.stat-box span{display:block;font-size:11px;color:#888;text-transform:uppercase;font-weight:700;margin-bottom:4px;}
+.stat-box strong{font-size:20px;font-weight:800;color:#fff;}
+.btn-row{display:flex;flex-direction:column;gap:10px;}
+.btn-outline{width:100%;background:#111;border:1px solid #333;color:#fff;padding:13px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;}
+.btn-danger{width:100%;background:#141414;border:1px solid #4a4a4a;color:#d0d0d0;padding:13px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;}
+.protection-card{text-align:center;padding:24px 20px;}
+.shield-circle{width:64px;height:64px;border-radius:50%;background:#161616;border:1px solid #444;display:flex;align-items:center;justify-content:center;margin:10px auto 12px;}
+.shield-circle svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;}
+.undetect-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:4px;}
+.undetect-desc{font-size:13px;color:#999;}
+.sub-empty-box{background:#0e0e0e;border:1px solid #262626;border-radius:14px;padding:18px;margin-top:8px;}
+.sub-icon{width:44px;height:44px;border-radius:12px;background:#1c1c1c;border:1px solid #3a3a3a;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-weight:800;color:#fff;}
+.sub-empty-text{color:#999;font-size:14px;margin-bottom:14px;}
+.sub-catalog-link{font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:none;border:none;}
+.download-btn{width:100%;margin-top:12px;padding:14px;border-radius:12px;background:#fff;color:#000;font-size:14px;font-weight:800;text-transform:uppercase;border:none;cursor:pointer;display:none;}
+.active-sub-bar{display:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:428px;background:#0d0d0d;border:1px solid #333;border-radius:16px;padding:10px 14px;align-items:center;justify-content:space-between;gap:12px;z-index:90;box-shadow:0 8px 30px rgba(0,0,0,.85);}
+.active-sub-left{display:flex;align-items:center;gap:10px;}
+.rage-avatar{width:42px;height:42px;border-radius:10px;background:#000;border:1px solid #333;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rage-avatar svg{width:30px;height:30px;}
+.active-sub-text strong{display:block;font-size:13px;color:#fff;font-weight:800;}
+.active-sub-text span{font-size:11px;color:#9ae6b4;font-weight:600;}
+.active-sub-hours{font-size:16px;font-weight:900;color:#ffd83d;white-space:nowrap;}
+.dev-panel{display:none;border-color:#555;background:rgba(20,20,20,.96);}
+.dev-user-item,.dev-request-item{background:#111;border:1px solid #2c2c2c;border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.6;}
+.dev-user-item strong,.dev-request-item strong{color:#fff;}
+.dev-user-item span,.dev-request-item span{color:#999;}
+.dev-db-count{font-size:12px;color:#aaa;margin-bottom:12px;text-transform:uppercase;font-weight:700;}
+.request-actions{display:flex;gap:8px;margin-top:10px;}
+.req-btn{flex:1;padding:9px;border-radius:10px;font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer;border:1px solid #444;background:#191919;color:#fff;}
+.req-approve{background:#fff;color:#000;border-color:#fff;}
+.req-reject{background:#1a0d0d;color:#ff8a8a;border-color:#5a2a2a;}
+.status-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase;margin-left:6px;}
+.badge-pending{background:#3a2f00;color:#ffd966;}
+.badge-approved{background:#103a1a;color:#7ee787;}
+.badge-rejected{background:#3a1010;color:#ff8a8a;}
+.badge-used{background:#3a1010;color:#ff8a8a;}
+.card-number-box{background:#111;border:1px dashed #555;border-radius:14px;padding:16px;text-align:center;margin-bottom:14px;}
+.card-number{font-size:20px;font-weight:800;letter-spacing:1.5px;color:#fff;margin-bottom:10px;word-break:break-all;}
+.chat-box{background:#090909;border:1px solid #262626;border-radius:14px;padding:12px;height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.chat-msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.4;word-break:break-word;}
+.chat-msg.user{align-self:flex-end;background:#fff;color:#000;}
+.chat-msg.dev{align-self:flex-start;background:#1f1f1f;color:#fff;border:1px solid #3a3a3a;}
+.chat-meta{font-size:10px;opacity:.65;margin-top:3px;display:block;}
+.chat-input-row{display:flex;gap:8px;}
+.chat-input-row .input-field{flex:1;padding:11px 12px;font-size:14px;}
+.chat-send-btn{padding:0 14px;border-radius:12px;background:#fff;color:#000;border:none;font-size:13px;font-weight:800;cursor:pointer;text-transform:uppercase;}
+.dev-chat-user-btn{width:100%;text-align:left;background:#141414;border:1px solid #2e2e2e;color:#fff;padding:10px 12px;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;align-items:center;}
+.dev-chat-user-btn.active{border-color:#fff;background:#222;}
+.dev-key-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+.dev-key-row select{flex:1;padding:10px 12px;font-size:13px;border-radius:10px;background:#141414;border:1px solid #2e2e2e;color:#fff;}
+.custom-key-item{background:#111;border:1px solid #2c2c2c;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.custom-key-code{font-weight:900;letter-spacing:1px;color:#ffd83d;font-size:15px;}
+.mini-btn{padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer;border:1px solid #444;background:#1a1a1a;color:#fff;}
+.balance-editor-row{display:flex;gap:6px;margin-top:8px;align-items:center;}
+.balance-editor-row .input-field{flex:1;padding:9px 10px;font-size:13px;}
+.dev-actions-box{margin-top:8px;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;padding:8px 10px;font-size:12px;color:#bbb;display:none;}
+.dev-actions-box.open{display:block;}
+.dev-actions-box div{padding:3px 0;border-bottom:1px dashed #222;}
+.dev-actions-box div:last-child{border-bottom:none;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.84);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:100;padding:16px;}
+.modal-overlay.active{display:flex;}
+.modal-content{width:100%;max-width:460px;background:#0d0d0d;border:1px solid #333;border-radius:20px;padding:22px;position:relative;box-shadow:0 0 40px rgba(0,0,0,.9);}
+.modal-top-actions{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.back-btn{background:#1a1a1a;border:1px solid #333;color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
+.modal-close{width:34px;height:34px;border-radius:10px;background:#1a1a1a;border:1px solid #333;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.modal-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:8px;}
+.modal-desc{font-size:13px;color:#999;margin-bottom:18px;line-height:1.4;}
+.support-buttons{display:flex;flex-direction:column;gap:10px;}
+.support-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;color:#fff;background:#171717;border:1px solid #3a3a3a;cursor:pointer;}
+.support-btn:active{background:#fff;color:#000;}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;}
+.toast.show{opacity:1;}
+.toast.success{background:#15803d;color:#fff;border:1px solid #22c55e;box-shadow:0 0 20px rgba(34,197,94,.4);}
+/* ===== ЛЕНДИНГ: ВИДЕО + ФУНКЦИИ ===== */
+.landing{margin-top:30px;width:100%;}
+.landing-title{font-size:21px;font-weight:800;text-align:center;margin-bottom:4px;letter-spacing:.5px;}
+.landing-sub{font-size:13px;color:#999;text-align:center;margin-bottom:14px;}
+.video-cover{display:block;position:relative;border-radius:16px;overflow:hidden;border:1px solid #333;background:linear-gradient(160deg,#151515,#000);padding:36px 18px;text-align:center;text-decoration:none;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.7);transition:.2s;}
+.video-cover:hover{border-color:#fff;box-shadow:0 0 25px rgba(255,255,255,.18);}
+.video-badge{position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:10px;font-weight:800;padding:4px 9px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px;}
+.play-circle{width:66px;height:66px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px;box-shadow:0 0 28px rgba(255,255,255,.45);}
+.feature-grid{display:flex;flex-direction:column;gap:12px;margin-top:18px;}
+.feature-card{background:rgba(12,12,12,.92);border:1px solid #2a2a2a;border-radius:16px;padding:16px;}
+.feature-card h3{font-size:16px;font-weight:800;margin-bottom:2px;}
+.feature-card .f-sub{font-size:12px;color:#888;margin-bottom:10px;}
+.feature-list{display:flex;flex-wrap:wrap;gap:6px;}
+.f-chip{background:#161616;border:1px solid #333;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;color:#ddd;}
+.f-chip.hot{border-color:#fff;color:#fff;}
+.bones-note{margin-top:10px;font-size:12px;color:#aaa;}
+.bones-note b{color:#fff;}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app-container">
+    <div class="topbar">
+        <button type="button" class="nav-link" onclick="goBack()">← Назад</button>
+        <button type="button" class="nav-link" onclick="goHome()">На главную</button>
+        <button type="button" class="menu-btn" onclick="openModal('menuModal')"><span>☰</span> Меню</button>
+    </div>
+
+    <div id="authView" class="auth-view">
+        <div class="avatar-circle">
+            <!-- Кракен: белый силуэт на чёрном -->
+            <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#ffffff" d="M500 150 C410 150 342 222 342 312 C342 372 368 424 420 458 L500 512 L580 458 C632 424 658 372 658 312 C658 222 590 150 500 150 Z"/>
+                <path fill="#000000" d="M412 436 L470 452 L452 474 L406 462 Z"/>
+                <path fill="#000000" d="M588 436 L530 452 L548 474 L594 462 Z"/>
+                <g stroke="#ffffff" stroke-width="34" fill="none" stroke-linecap="round">
+                    <path d="M352 470 C298 452 252 420 244 368 C238 328 268 302 292 320 C310 334 302 360 284 356"/>
+                    <path d="M374 502 C342 508 316 534 320 564 C323 588 346 598 359 585 C369 575 362 559 350 562"/>
+                    <path d="M398 528 C362 574 352 630 374 672 C390 704 428 704 434 678 C439 657 419 647 408 660"/>
+                    <path d="M472 516 C456 588 462 664 496 718 C514 746 548 738 548 710 C548 690 524 687 517 702"/>
+                    <path d="M648 470 C702 452 748 420 756 368 C762 328 732 302 708 320 C690 334 698 360 716 356"/>
+                    <path d="M626 502 C658 508 684 534 680 564 C677 588 654 598 641 585 C631 575 638 559 650 562"/>
+                    <path d="M602 528 C638 574 648 630 626 672 C610 704 572 704 566 678 C561 657 581 647 592 660"/>
+                    <path d="M528 516 C544 588 538 664 504 718 C486 746 452 738 452 710 C452 690 476 687 483 702"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="subtitle">DLC / AEGIS CHEAT</div>
+        <div class="hero-title">AEGIS</div>
+        <div class="hero-desc">Разработано для тех, кто играет без компромиссов.</div>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')">Создать</button>
+            <button type="button" class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">Войти</button>
+        </div>
+
+        <div id="registerForm" class="auth-form">
+            <div class="field-label">Логин (от 4 символов)</div>
+            <input type="text" id="regLogin" class="input-field" placeholder="Минимум 4 символа" maxlength="20" autocomplete="off">
+            <div class="field-label">Почта</div>
+            <input type="text" id="regEmail" class="input-field" placeholder="Введите почту" autocomplete="off">
+            <div class="field-label">Пароль (от 4 символов)</div>
+            <input type="password" id="regPass" class="input-field" placeholder="Минимум 4 символа" autocomplete="off">
+            <div class="field-label">Повторите пароль</div>
+            <input type="password" id="regPassConfirm" class="input-field" placeholder="Повторите пароль" autocomplete="off">
+            <div id="regError" class="auth-error"></div>
+            <button type="button" class="btn btn-primary" onclick="registerAccount()">СОЗДАТЬ АККАУНТ</button>
+        </div>
+
+        <div id="loginForm" class="auth-form" style="display:none;">
+            <div class="field-label">Логин или Почта</div>
+            <input type="text" id="loginIdentifier" class="input-field" placeholder="Логин или почта" autocomplete="off">
+            <div class="field-label">Пароль</div>
+            <input type="password" id="loginPass" class="input-field" placeholder="Ваш пароль" autocomplete="off">
+            <div id="loginError" class="auth-error"></div>
+            <button type="button" class="btn btn-primary" onclick="handleLogin()">ВОЙТИ В АККАУНТ</button>
+        </div>
+
+        <!-- ===== ЛЕНДИНГ: ВИДЕО + ФУНКЦИИ ===== -->
+        <div class="landing">
+            <div class="landing-title">🎬 Видеообзор AEGIS</div>
+            <div class="landing-sub">Посмотри, как чит работает в реальных матчах — нажми на обложку</div>
+            <a class="video-cover" href="https://vt.tiktok.com/ZSGaT69x5/" target="_blank" rel="noopener">
+                <span class="video-badge">▶ Обзор</span>
+                <div class="play-circle">▶</div>
+                <div style="font-size:16px;font-weight:800;">AEGIS CHEAT — Полный видеообзор</div>
+                <div style="font-size:12px;color:#999;margin-top:6px;">Нажми, чтобы открыть видео</div>
+            </a>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🔫 Стрельба</h3>
+                    <div class="f-sub">Точность, которая не оставляет шансов</div>
+                    <div class="feature-list">
+                        <span class="f-chip hot">Vector Aim</span>
+                        <span class="f-chip hot">Silent Aim</span>
+                        <span class="f-chip hot">Trigger Bot</span>
+                    </div>
+                    <div class="bones-note">Кости на выбор: <b>ТЕЛО</b> · <b>ГОЛОВА</b> · <b>НОГИ</b></div>
+                </div>
+                <div class="feature-card">
+                    <h3>👀 Визуалы</h3>
+                    <div class="f-sub">Видь каждого врага раньше, чем он увидит тебя</div>
+                    <div class="feature-list">
+                        <span class="f-chip">Скелетон</span>
+                        <span class="f-chip">2D Box</span>
+                        <span class="f-chip">3D Box</span>
+                        <span class="f-chip">Линии</span>
+                        <span class="f-chip">Ник</span>
+                        <span class="f-chip">Оружие</span>
+                        <span class="f-chip">HP и броня</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h3>⚙️ Другое</h3>
+                    <div class="f-sub">Полный контроль над картой</div>
+                    <div class="feature-list">
+                        <span class="f-chip hot">Флай (анти-детект)</span>
+                        <span class="f-chip hot">Suicide по бинду</span>
+                        <span class="f-chip">Телепорт по курсору</span>
+                        <span class="f-chip">Телепорт по метке</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h3>💻 Интерфейс</h3>
+                    <div class="f-sub">Настрой всё под себя за секунды</div>
+                    <div class="feature-list">
+                        <span class="f-chip">Конфиги</span>
+                        <span class="f-chip">Прозрачность</span>
+                        <span class="f-chip">Размеры окна</span>
+                        <span class="f-chip">и другое…</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ ЭКРАН -->
+    <div id="dashboardView" class="dashboard-view">
+        <div id="devPanelCard" class="card dev-panel">
+            <div class="section-label" style="color:#fff;">Чат поддержки (Разработка)</div>
+            <div class="dev-db-count">Отвечать могут только с аккаунта god</div>
+            <div id="devChatUsersList" style="margin-bottom:10px;"></div>
+            <div id="devChatArea" style="display:none; margin-bottom:14px;">
+                <div class="dev-db-count" id="devChatTargetLabel">Диалог</div>
+                <div class="chat-box" id="devChatMessages"></div>
+                <div class="chat-input-row">
+                    <input type="text" id="devChatInput" class="input-field" placeholder="Ответить пользователю..." autocomplete="off">
+                    <button type="button" class="chat-send-btn" onclick="sendDevReply()">Ответить</button>
+                </div>
+            </div>
+            <hr style="border:none;border-top:1px solid #333;margin:16px 0;">
+            <div class="section-label" style="color:#fff;">Заявки на пополнение</div>
+            <div class="dev-db-count" id="devReqCount">Заявок: 0</div>
+            <div id="devRequestsList" style="margin-bottom:14px;"></div>
+            <div class="section-label" style="color:#fff; margin-top:10px;">Генератор ключей (одноразовые)</div>
+            <div class="dev-key-row">
+                <select id="devKeyDuration">
+                    <option value="24">1 День (24 ч)</option>
+                    <option value="168" selected>1 Неделя (168 ч)</option>
+                    <option value="720">1 Месяц (720 ч)</option>
+                    <option value="-1">Навсегда (∞)</option>
+                </select>
+                <button type="button" class="req-btn req-approve" style="flex:0 0 auto;padding:10px 14px;" onclick="generateCustomKey()">Создать</button>
+            </div>
+            <div id="devCustomKeysList" style="margin-bottom:14px;"></div>
+            <div class="section-label" style="color:#fff; margin-top:10px;">База аккаунтов</div>
+            <div class="dev-db-count" id="devDbCount">Всего аккаунтов: 0</div>
+            <div id="devUsersList" style="margin-bottom:12px;"></div>
+            <button type="button" class="btn-outline" onclick="refreshDevAll()">Обновить данные</button>
+        </div>
+
+        <div class="card">
+            <div class="product-header">
+                <div class="product-icon">A</div>
+                <div class="product-title">AEGIS:CHEAT</div>
+                <div class="product-sub">Включает в себя обход, настройку визуальной части и стабильную работу.</div>
+            </div>
+            <div class="section-label">Версии</div>
+            <div class="tier-list">
+                <div class="tier-item selected" onclick="selectTier(0)"><div class="tier-info"><h4>1 День</h4><p>24 часа</p></div><div class="tier-price">150₽ ›</div></div>
+                <div class="tier-item" onclick="selectTier(1)"><div class="tier-info"><h4>1 Неделя</h4><p>168 часов</p></div><div class="tier-price">250₽ ›</div></div>
+                <div class="tier-item" onclick="selectTier(2)"><div class="tier-info"><h4>1 Месяц</h4><p>720 часов</p></div><div class="tier-price">500₽ ›</div></div>
+                <div class="tier-item" onclick="selectTier(3)"><div class="tier-info"><h4>Навсегда</h4><p>Бесконечный доступ</p></div><div class="tier-price">1000₽ ›</div></div>
+            </div>
+            <div class="price-summary"><span class="label">Стоимость</span><div class="value" id="selectedPrice">от 150₽</div></div>
+            <button type="button" class="btn btn-primary" onclick="buySelected()">ВЫБРАТЬ ВЕРСИЮ</button>
+        </div>
+
+        <div class="card">
+            <div class="stats-row">
+                <div class="stat-box"><span>БАЛАНС</span><strong id="userBalance">0.00₽</strong></div>
+                <div class="stat-box" style="text-align:right;"><span>РЕФЕРАЛЫ</span><strong>0</strong></div>
+            </div>
+            <div class="btn-row">
+                <button type="button" class="btn-outline" onclick="openTopUpModal()">Пополнить баланс</button>
+                <button type="button" class="btn-outline" onclick="openKeyModal()">Активировать ключ</button>
+            </div>
+            <hr style="border:none;border-top:1px solid #222;margin:18px 0;">
+            <div class="stats-row" style="align-items:center;">
+                <div class="stat-box"><span>СТАТУС</span><strong style="font-size:16px;" id="userStatusDisplay">Пользователь</strong></div>
+                <div class="stat-box" style="text-align:right;"><span>EMAIL</span><strong id="userEmailDisplay" style="font-size:14px;font-weight:500;color:#ccc;">—</strong></div>
+            </div>
+            <div class="btn-row">
+                <button type="button" class="btn-outline" onclick="changePassword()">Сменить пароль</button>
+                <button type="button" class="btn-danger" onclick="deleteAccount()">Удалить аккаунт</button>
+            </div>
+        </div>
+
+        <div class="card protection-card">
+            <div class="section-label">ЗАЩИТА</div>
+            <div class="shield-circle">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div class="undetect-title">Undetect</div>
+            <div class="undetect-desc">Античит не фиксирует</div>
+        </div>
+
+        <div class="card">
+            <div style="font-size:18px;font-weight:800;margin-bottom:8px;">Подписки</div>
+            <div class="sub-empty-box">
+                <div class="sub-icon">▭</div>
+                <div class="sub-empty-text" id="subStatusText">Здесь пока пусто.</div>
+                <button type="button" class="sub-catalog-link" onclick="scrollToCatalog()">Перейти в каталог ›</button>
+                <button type="button" class="download-btn" id="downloadCheatBtn" onclick="downloadCheat()">Скачать чит</button>
+            </div>
+        </div>
+
+        <div class="card" id="myRequestsCard">
+            <div style="font-size:18px;font-weight:800;margin-bottom:8px;">Мои заявки</div>
+            <div id="myRequestsList" style="font-size:13px;color:#999;">Заявок пока нет.</div>
+        </div>
+    </div>
+</div>
+
+<div id="activeSubBar" class="active-sub-bar">
+    <div class="active-sub-left">
+        <div class="rage-avatar">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M16 14 H42 C49 14 52 18 52 25 C52 31 49 35 43 36 L54 50 H42 L33 38 H26 V50 H16 V14 Z M26 23 V30 H39 C42 30 43 28 43 26.5 C43 24.5 42 23 39 23 H26 Z" fill="#ffd83d"/></svg>
+        </div>
+        <div class="active-sub-text"><strong>Подписка активна</strong><span id="activeSubTypeLabel">AEGIS CHEAT</span></div>
+    </div>
+    <div class="active-sub-hours" id="activeSubHours">∞</div>
+</div>
+
+<!-- МОДАЛКА ПОПОЛНЕНИЯ -->
+<div id="topUpModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-top-actions">
+            <button type="button" class="back-btn" onclick="closeModal('topUpModal')">← Назад</button>
+            <button type="button" class="modal-close" onclick="closeModal('topUpModal')">✕</button>
+        </div>
+        <div class="modal-title">Пополнение баланса</div>
+        <div class="modal-desc">Переведите нужную сумму на карту ниже, затем введите сумму и нажмите «Оплатил». Заявка уйдёт разработчику на проверку.</div>
+        <div class="card-number-box">
+            <div class="card-number">2200 1502 6035 8954</div>
+            <button type="button" class="btn-outline" onclick="copyCardNumber()">Скопировать номер</button>
+        </div>
+        <div class="field-label">Сумма пополнения (₽)</div>
+        <input type="number" id="topUpAmount" class="input-field" placeholder="Например, 500" min="1" style="margin-bottom:10px;">
+        <div id="topUpError" class="auth-error"></div>
+        <div class="support-buttons">
+            <button type="button" class="btn btn-primary" onclick="submitPayment()">ОПЛАТИЛ</button>
+            <button type="button" class="support-btn" onclick="closeModal('topUpModal')">Назад</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА АКТИВАЦИИ КЛЮЧА -->
+<div id="keyModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-top-actions">
+            <button type="button" class="back-btn" onclick="closeModal('keyModal')">← Назад</button>
+            <button type="button" class="modal-close" onclick="closeModal('keyModal')">✕</button>
+        </div>
+        <div class="modal-title">Активация ключа</div>
+        <div class="modal-desc">Напишите код и нажмите «Активировать». Каждый ключ можно использовать только один раз.</div>
+        <div class="field-label">Код активации</div>
+        <input type="text" id="keyInput" class="input-field" placeholder="Напишите код" maxlength="16" autocomplete="off" style="margin-bottom:10px;text-transform:uppercase;">
+        <div id="keyError" class="auth-error"></div>
+        <div class="support-buttons">
+            <button type="button" class="btn btn-primary" onclick="activateKeyCode()">АКТИВИРОВАТЬ</button>
+            <button type="button" class="support-btn" onclick="closeModal('keyModal')">Назад</button>
+        </div>
+    </div>
+</div>
+
+<!-- МЕНЮ -->
+<div id="menuModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-top-actions">
+            <button type="button" class="back-btn" onclick="closeModal('menuModal')">← Назад</button>
+            <button type="button" class="modal-close" onclick="closeModal('menuModal')">✕</button>
+        </div>
+        <div class="modal-title">Меню</div>
+        <div class="support-buttons">
+            <button type="button" class="support-btn" onclick="closeModal('menuModal'); scrollToCatalog();">Каталог тарифов</button>
+            <button type="button" class="support-btn" onclick="closeModal('menuModal'); openSupportChat();">Поддержка (чат)</button>
+            <button type="button" class="support-btn" id="menuDevBtn" onclick="openDevMode()">🛠 Режим разработчика</button>
+            <button type="button" class="support-btn" onclick="closeModal('menuModal'); logout();">Выйти из аккаунта</button>
+        </div>
+    </div>
+</div>
+
+<!-- ВХОД РАЗРАБОТЧИКА -->
+<div id="devLoginModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-top-actions">
+            <button type="button" class="back-btn" onclick="closeModal('devLoginModal')">← Назад</button>
+            <button type="button" class="modal-close" onclick="closeModal('devLoginModal')">✕</button>
+        </div>
+        <div class="modal-title">Режим разработчика</div>
+        <div class="modal-desc">Войдите, чтобы открыть панель разработки: ключи, заявки, база и чат.</div>
+        <div class="field-label">Логин разработчика</div>
+        <input type="text" id="devLogin" class="input-field" placeholder="Введите логин" autocomplete="off" style="margin-bottom:10px;">
+        <div class="field-label">Пароль разработчика</div>
+        <input type="password" id="devPass" class="input-field" placeholder="Введите пароль" autocomplete="off" style="margin-bottom:10px;">
+        <div id="devError" class="auth-error"></div>
+        <button type="button" class="btn btn-primary" onclick="handleDevLogin()">ВОЙТИ КАК РАЗРАБОТЧИК</button>
+    </div>
+</div>
+
+<!-- СМЕНА ПАРОЛЯ -->
+<div id="passwordModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-top-actions">
+            <button type="button" class="back-btn" onclick="closeModal('passwordModal')">← Назад</button>
+            <button type="button" class="modal-close" onclick="closeModal('passwordModal')">✕</button>
+        </div>
+        <div class="modal-title">Смена пароля</div>
+        <div class="modal-desc">Введите текущий и новый пароль. Изменения сохранятся в аккаунте.</div>
+        <div class="field-label">Старый пароль</div>
+        <input type="password" id="oldPass" class="input-field" placeholder="Текущий пароль" autocomplete="off" style="margin-bottom:10px;">
+        <div class="field-label">Новый пароль (от 4 символов)</div>
+        <input type="password" id="newPass" class="input-field" placeholder="Новый пароль" autocomplete="off" style="margin-bottom:10px;">
+        <div class="field-label">Повторите новый пароль</div>
+        <input type="password" id="newPass2" class="input-field" placeholder="Ещё раз новый пароль" autocomplete="off" style="margin-bottom:10px;">
+        <div id="pwError" class="auth-error"></div>
+        <button type="button" class="btn btn-primary" onclick="saveNewPassword()">СОХРАНИТЬ</button>
+    </div>
+</div>
+
+<!-- ЧАТ ПОДДЕРЖКИ -->
+<div id="supportChatModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-top-actions">
+            <button type="button" class="back-btn" onclick="closeModal('supportChatModal')">← Назад</button>
+            <button type="button" class="modal-close" onclick="closeModal('supportChatModal')">✕</button>
+        </div>
+        <div class="modal-title">Поддержка</div>
+        <div class="modal-desc">Напишите сообщение — ответит разработчик (только с аккаунта god).</div>
+        <div class="chat-box" id="userChatMessages"></div>
+        <div class="chat-input-row">
+            <input type="text" id="userChatInput" class="input-field" placeholder="Напишите сообщение..." autocomplete="off">
+            <button type="button" class="chat-send-btn" onclick="sendUserSupportMessage()">Отправить</button>
+        </div>
+    </div>
+</div>
+
+<!-- ОФОРМЛЕНИЕ ЗАКАЗА -->
+<div id="buyModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-top-actions">
+            <button type="button" class="back-btn" onclick="closeModal('buyModal')">← Назад</button>
+            <button type="button" class="modal-close" onclick="closeModal('buyModal')">✕</button>
+        </div>
+        <div class="modal-title">Оформление заказа</div>
+        <div class="modal-desc" id="buyModalDesc"></div>
+        <div id="buyError" class="auth-error" style="margin-bottom:10px;"></div>
+        <div class="support-buttons">
+            <button type="button" class="support-btn" onclick="fakeBuy()">Оплатить с баланса</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast">Уведомление</div>
+
+<script>
+const DEV_LOGIN='god';
+const DEV_PASSWORD='123456';
+const VIDEO_URL='https://vt.tiktok.com/ZSGaT69x5/';
+
+const tiers=[
+ {name:'1 День',price:150,hours:24,label:'24 ч',desc:'1 День — 150₽ (24 часа)'},
+ {name:'1 Неделя',price:250,hours:168,label:'168 ч',desc:'1 Неделя — 250₽ (168 часов)'},
+ {name:'1 Месяц',price:500,hours:720,label:'720 ч',desc:'1 Месяц — 500₽ (720 часов)'},
+ {name:'Навсегда',price:1000,hours:Infinity,label:'∞',desc:'Навсегда — 1000₽ (∞)'}
+];
+
+const WEEK_KEYS=['AEGIS7D1','WEEK8K2P','CHEAT7D3','V9X4N7M2','Q2W5E8R1'];
+const MONTH_KEYS=['M8XK9P2Q','R7T4W1Z6','AEGIS720','CHEAT30M','Q9V5N2K8'];
+
+let selectedTierIndex=0;
+let isDeveloper=false;
+let selectedDevChatEmail=null;
+let activeBalanceEditEmail=null;
+
+const memStore={};
+const safeStore={
+ get(key){try{return localStorage.getItem(key)||memStore[key]||null;}catch(e){return memStore[key]||null;}},
+ set(key,val){memStore[key]=val;try{localStorage.setItem(key,val);}catch(e){}},
+ remove(key){delete memStore[key];try{localStorage.removeItem(key);}catch(e){}}
+};
+
+function getAccounts(){try{return JSON.parse(safeStore.get('aegis_accounts')||'{}');}catch(e){return{};}}
+function saveAccounts(a){safeStore.set('aegis_accounts',JSON.stringify(a));}
+function getKeys(){try{return JSON.parse(safeStore.get('aegis_keys')||'[]');}catch(e){return[];}}
+function saveKeys(k){safeStore.set('aegis_keys',JSON.stringify(k));}
+function getRequests(){try{return JSON.parse(safeStore.get('aegis_requests')||'[]');}catch(e){return[];}}
+function saveRequests(r){safeStore.set('aegis_requests',JSON.stringify(r));}
+function getChatMessages(){try{return JSON.parse(safeStore.get('aegis_support_messages')||'[]');}catch(e){return[];}}
+function saveChatMessages(m){safeStore.set('aegis_support_messages',JSON.stringify(m));}
+
+// ===== ЛОГ ДЕЙСТВИЙ АККАУНТА =====
+function logAction(email,type,detail){
+ const accounts=getAccounts();
+ if(!accounts[email])return;
+ if(!Array.isArray(accounts[email].actions))accounts[email].actions=[];
+ accounts[email].actions.push({time:new Date().toLocaleString('ru-RU'),type:type,detail:detail||''});
+ if(accounts[email].actions.length>60)accounts[email].actions=accounts[email].actions.slice(-60);
+ saveAccounts(accounts);
+}
+
+function seedDefaultAccounts(){
+ const accounts=getAccounts();let changed=false;
+ if(!accounts['vancik@aegis.system']){accounts['vancik@aegis.system']={login:'vancik',email:'vancik@aegis.system',password:'Mia678!',balance:'0.00₽',subActive:false,subType:'',subHours:0,subLabel:'',actions:[]};changed=true;}
+ if(!accounts['good@aegis.system']){accounts['good@aegis.system']={login:'good',email:'good@aegis.system',password:'1410055Zz',balance:'0.00₽',subActive:false,subType:'',subHours:0,subLabel:'',actions:[]};changed=true;}
+ if(changed)saveAccounts(accounts);
+}
+
+function seedKeys(){
+ if(safeStore.get('aegis_keys'))return;
+ const list=[];
+ WEEK_KEYS.forEach(c=>list.push({code:c,hours:168,name:'1 Неделя (ключ)',label:'168 ч',used:false,usedBy:null}));
+ MONTH_KEYS.forEach(c=>list.push({code:c,hours:720,name:'1 Месяц (ключ)',label:'720 ч',used:false,usedBy:null}));
+ saveKeys(list);
+}
+
+function parseBalance(s){if(!s||s==='∞')return 0;const n=parseFloat(String(s).replace(/[^\d.]/g,''));return isNaN(n)?0:n;}
+function formatBalance(n){return n.toFixed(2)+'₽';}
+function isDevCredentials(l,p){return String(l).trim().toLowerCase()===DEV_LOGIN&&String(p).trim()===DEV_PASSWORD;}
+
+window.addEventListener('DOMContentLoaded',()=>{
+ seedDefaultAccounts();seedKeys();
+ const cur=safeStore.get('aegis_current_user');
+ if(cur){
+  if(cur===DEV_LOGIN){isDeveloper=true;showDashboard(DEV_LOGIN);showToast('Успешно! Вы вошли как разработчик',true);}
+  else{const a=getAccounts();if(a[cur]){showDashboard(cur);showToast('Успешно! Вы вошли в аккаунт',true);}}
+ }
+});
+
+// ===== ПАДАЮЩИЕ ЗВЁЗДЫ =====
+(function(){
+ const cv=document.getElementById('stars'),cx=cv.getContext('2d');let stars=[];
+ function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+ window.addEventListener('resize',resize);resize();
+ for(let i=0;i<140;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.6+0.4,s:Math.random()*0.6+0.2,d:Math.random()*0.3-0.15,tw:Math.random()*Math.PI*2});
+ (function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(const st of stars){
+   st.y+=st.s;st.x+=st.d;st.tw+=0.02;
+   if(st.y>cv.height+5){st.y=-5;st.x=Math.random()*cv.width;}
+   cx.globalAlpha=0.35+Math.sin(st.tw)*0.3;
+   cx.fillStyle='#fff';cx.beginPath();cx.arc(st.x,st.y,st.r,0,7);cx.fill();
+  }
+  cx.globalAlpha=1;requestAnimationFrame(tick);
+ })();
+})();
+
+function switchAuthTab(tab){
+ const tabs={register:document.getElementById('tabRegister'),login:document.getElementById('tabLogin')};
+ const forms={register:document.getElementById('registerForm'),login:document.getElementById('loginForm')};
+ Object.keys(tabs).forEach(k=>tabs[k].classList.remove('active'));
+ Object.keys(forms).forEach(k=>forms[k].style.display='none');
+ tabs[tab].classList.add('active');forms[tab].style.display='flex';clearMessages();
+}
+function clearMessages(){['regError','loginError','devError','topUpError','buyError','keyError','pwError'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.display='none';el.textContent='';}});}
+function isValidEmail(e){if(!e||!e.includes('@'))return false;const p=e.split('@');return p.length===2&&p[0]&&p[1]&&p[1].includes('.')&&!/\s/.test(e);}
+
+function registerAccount(){
+ clearMessages();
+ const login=document.getElementById('regLogin').value.trim();
+ const email=document.getElementById('regEmail').value.trim().toLowerCase();
+ const pass=document.getElementById('regPass').value.trim();
+ const pass2=document.getElementById('regPassConfirm').value.trim();
+ const errEl=document.getElementById('regError');
+ if(login.length<4){errEl.textContent='Логин должен быть не короче 4 символов.';errEl.style.display='block';return;}
+ if(login.toLowerCase()===DEV_LOGIN){errEl.textContent='Этот логин зарезервирован системой.';errEl.style.display='block';return;}
+ if(!isValidEmail(email)){errEl.textContent='Неправильная почта';errEl.style.display='block';return;}
+ if(pass.length<4){errEl.textContent='Пароль должен быть не короче 4 символов.';errEl.style.display='block';return;}
+ if(pass!==pass2){errEl.textContent='Пароли не совпадают.';errEl.style.display='block';return;}
+ const accounts=getAccounts();
+ for(const key in accounts){
+  if(key===email){errEl.textContent='Аккаунт с такой почтой уже зарегистрирован.';errEl.style.display='block';return;}
+  if(accounts[key].login.toLowerCase()===login.toLowerCase()){errEl.textContent='Такой логин уже занят.';errEl.style.display='block';return;}
+ }
+ accounts[email]={login:login,email:email,password:pass,balance:'0.00₽',subActive:false,subType:'',subHours:0,subLabel:'',actions:[]};
+ saveAccounts(accounts);
+ logAction(email,'Регистрация','Создан аккаунт');
+ document.getElementById('loginIdentifier').value=login;
+ document.getElementById('loginPass').value='';
+ switchAuthTab('login');showToast('Успешно! Аккаунт создан, войдите по паролю',true);
+}
+
+function handleLogin(){
+ clearMessages();
+ const identRaw=document.getElementById('loginIdentifier').value;
+ const passRaw=document.getElementById('loginPass').value;
+ const ident=identRaw.trim().toLowerCase();const pass=passRaw.trim();
+ const errEl=document.getElementById('loginError');
+ if(!ident||!pass){errEl.textContent='Введите логин/почту и пароль.';errEl.style.display='block';return;}
+ if(isDevCredentials(identRaw,passRaw)||isDevCredentials(ident,pass)){
+  isDeveloper=true;safeStore.set('aegis_current_user',DEV_LOGIN);
+  closeModal('devLoginModal');showDashboard(DEV_LOGIN);showToast('Успешно! Вы вошли как разработчик',true);return;
+ }
+ const accounts=getAccounts();let found=null;
+ for(const email in accounts){if(email===ident||accounts[email].login.toLowerCase()===ident){found=email;break;}}
+ if(!found){errEl.textContent='Аккаунт не найден. Сначала зарегистрируйтесь.';errEl.style.display='block';return;}
+ if(accounts[found].password!==pass){errEl.textContent='Неверный пароль.';errEl.style.display='block';return;}
+ isDeveloper=false;safeStore.set('aegis_current_user',found);
+ logAction(found,'Вход','Успешный вход в аккаунт');
+ showDashboard(found);showToast('Успешно! Вы вошли в аккаунт',true);
+}
+
+function handleDevLogin(){
+ clearMessages();
+ const l=document.getElementById('devLogin').value,p=document.getElementById('devPass').value;
+ const errEl=document.getElementById('devError');
+ if(isDevCredentials(l,p)){
+  isDeveloper=true;safeStore.set('aegis_current_user',DEV_LOGIN);
+  closeModal('devLoginModal');showDashboard(DEV_LOGIN);showToast('Успешно! Доступ разработчика открыт',true);
+ }else{errEl.textContent='Неверный логин или пароль.';errEl.style.display='block';}
+}
+
+function openDevMode(){
+ closeModal('menuModal');
+ if(isDeveloper){document.getElementById('devPanelCard').scrollIntoView({behavior:'smooth'});return;}
+ clearMessages();openModal('devLoginModal');
+}
+
+function showDashboard(email){
+ document.getElementById('authView').style.display='none';
+ document.getElementById('dashboardView').style.display='flex';
+ const devCard=document.getElementById('devPanelCard');
+ document.getElementById('menuDevBtn').textContent=isDeveloper?'🛠 Панель разработчика':'🛠 Режим разработчика';
+ if(isDeveloper||email===DEV_LOGIN){
+  isDeveloper=true;
+  devCard.style.display='block';
+  document.getElementById('userStatusDisplay').textContent='Разработчик';
+  document.getElementById('userEmailDisplay').textContent='god@aegis.system';
+  document.getElementById('userBalance').textContent='∞';
+  document.getElementById('subStatusText').innerHTML='<strong style="color:#fff;">Полный доступ разработчика</strong>';
+  document.getElementById('downloadCheatBtn').style.display='block';
+  refreshDevAll();renderDevChatUsers();
+  document.getElementById('myRequestsCard').style.display='none';
+  updateActiveSubBar({subActive:true,subType:'Разработчик',subHours:Infinity,subLabel:'∞'});
+  return;
+ }
+ devCard.style.display='none';
+ document.getElementById('myRequestsCard').style.display='block';
+ const accounts=getAccounts();const acc=accounts[email]||{login:'Пользователь',balance:'0.00₽'};
+ document.getElementById('userStatusDisplay').textContent=acc.login||'Пользователь';
+ document.getElementById('userEmailDisplay').textContent=email;
+ document.getElementById('userBalance').textContent=acc.balance||'0.00₽';
+ if(acc.subActive){
+  document.getElementById('subStatusText').innerHTML='<strong style="color:#fff;">Активна подписка:</strong> '+escapeHtml(acc.subType||'')+' ('+escapeHtml(acc.subLabel||'∞')+')';
+  document.getElementById('downloadCheatBtn').style.display='block';updateActiveSubBar(acc);
+ }else{
+  document.getElementById('subStatusText').textContent='Здесь пока пусто.';
+  document.getElementById('downloadCheatBtn').style.display='none';updateActiveSubBar(null);
+ }
+ renderMyRequests(email);
+}
+
+function updateActiveSubBar(acc){
+ const bar=document.getElementById('activeSubBar');
+ if(!acc||!acc.subActive){bar.style.display='none';return;}
+ bar.style.display='flex';
+ document.getElementById('activeSubTypeLabel').textContent=acc.subType||'Подписка активна';
+ document.getElementById('activeSubHours').textContent=acc.subLabel||'∞';
+}
+function downloadCheat(){}
+
+// ===== ЧАТ =====
+function openSupportChat(){
+ const cur=safeStore.get('aegis_current_user');if(!cur)return;
+ if(isDeveloper){showToast('Вы разработчик — отвечайте в панели «Разработка»');return;}
+ renderUserChatMessages();openModal('supportChatModal');
+}
+function sendUserSupportMessage(){
+ const cur=safeStore.get('aegis_current_user');if(!cur||isDeveloper)return;
+ const input=document.getElementById('userChatInput');const text=input.value.trim();if(!text)return;
+ const msgs=getChatMessages();
+ msgs.push({id:Date.now()+Math.floor(Math.random()*1000),userEmail:cur,sender:'user',text:text,time:new Date().toLocaleString('ru-RU')});
+ saveChatMessages(msgs);logAction(cur,'Сообщение в поддержку',text.slice(0,40));
+ input.value='';renderUserChatMessages();
+}
+function renderUserChatMessages(){
+ const cur=safeStore.get('aegis_current_user');const box=document.getElementById('userChatMessages');if(!box)return;
+ const msgs=getChatMessages().filter(m=>m.userEmail===cur);
+ if(msgs.length===0){box.innerHTML='<div style="color:#888;font-size:13px;margin:auto;">Сообщений пока нет. Напишите первым.</div>';return;}
+ box.innerHTML=msgs.map(m=>{
+  const cls=m.sender==='user'?'user':'dev';const author=m.sender==='user'?'Вы':'Разработчик (god)';
+  return '<div class="chat-msg '+cls+'">'+escapeHtml(m.text)+'<span class="chat-meta">'+author+' • '+escapeHtml(m.time)+'</span></div>';
+ }).join('');
+ box.scrollTop=box.scrollHeight;
+}
+function renderDevChatUsers(){
+ const list=document.getElementById('devChatUsersList');const area=document.getElementById('devChatArea');if(!list||!area)return;
+ const msgs=getChatMessages();const accounts=getAccounts();const map={};
+ msgs.forEach(m=>{if(!map[m.userEmail])map[m.userEmail]=[];map[m.userEmail].push(m);});
+ const emails=Object.keys(map);
+ if(emails.length===0){list.innerHTML='<div style="color:#888;font-size:13px;">Сообщений в поддержку пока нет.</div>';area.style.display='none';return;}
+ list.innerHTML=emails.map(email=>{
+  const acc=accounts[email];const login=acc?acc.login:'—';
+  const activeClass=selectedDevChatEmail===email?'active':'';
+  return '<button type="button" class="dev-chat-user-btn '+activeClass+'" onclick="openDevChat(\''+escapeAttr(email)+'\')"><span><strong>'+escapeHtml(login)+'</strong> ('+escapeHtml(email)+')</span><span style="font-size:11px;color:#aaa;">'+map[email].length+' сообщ.</span></button>';
+ }).join('');
+ if(selectedDevChatEmail&&map[selectedDevChatEmail]){area.style.display='block';renderDevChatMessages();}else area.style.display='none';
+}
+function openDevChat(email){selectedDevChatEmail=email;renderDevChatUsers();renderDevChatMessages();}
+function renderDevChatMessages(){
+ const box=document.getElementById('devChatMessages');const label=document.getElementById('devChatTargetLabel');
+ if(!box||!label||!selectedDevChatEmail)return;
+ const accounts=getAccounts();const acc=accounts[selectedDevChatEmail];const login=acc?acc.login:'—';
+ label.textContent='Диалог с '+login+' ('+selectedDevChatEmail+')';
+ const msgs=getChatMessages().filter(m=>m.userEmail===selectedDevChatEmail);
+ box.innerHTML=msgs.map(m=>{
+  const cls=m.sender==='dev'?'user':'dev';const author=m.sender==='dev'?'Вы (god)':login;
+  return '<div class="chat-msg '+cls+'">'+escapeHtml(m.text)+'<span class="chat-meta">'+escapeHtml(author)+' • '+escapeHtml(m.time)+'</span></div>';
+ }).join('');
+ box.scrollTop=box.scrollHeight;
+}
+function sendDevReply(){
+ if(!isDeveloper||!selectedDevChatEmail)return;
+ const input=document.getElementById('devChatInput');const text=input.value.trim();if(!text)return;
+ const msgs=getChatMessages();
+ msgs.push({id:Date.now()+Math.floor(Math.random()*1000),userEmail:selectedDevChatEmail,sender:'dev',text:text,time:new Date().toLocaleString('ru-RU')});
+ saveChatMessages(msgs);input.value='';renderDevChatMessages();renderDevChatUsers();
+}
+
+// ===== ПОПОЛНЕНИЕ =====
+function openTopUpModal(){if(isDeveloper){showToast('У разработчика безлимитный баланс');return;}clearMessages();document.getElementById('topUpAmount').value='';openModal('topUpModal');}
+function copyCardNumber(){
+ const num='2200 1502 6035 8954';
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(num).then(()=>showToast('Номер карты скопирован')).catch(()=>showToast('Скопируйте вручную: '+num));
+ else showToast('Скопируйте вручную: '+num);
+}
+function submitPayment(){
+ clearMessages();
+ const errEl=document.getElementById('topUpError');const amount=parseFloat(document.getElementById('topUpAmount').value);
+ const cur=safeStore.get('aegis_current_user');if(!cur)return;
+ if(isNaN(amount)||amount<=0){errEl.textContent='Введите корректную сумму больше 0.';errEl.style.display='block';return;}
+ const requests=getRequests();
+ requests.push({id:Date.now()+Math.floor(Math.random()*1000),email:cur,amount:amount,status:'pending',createdAt:new Date().toLocaleString('ru-RU')});
+ saveRequests(requests);logAction(cur,'Заявка на пополнение',amount+'₽');
+ closeModal('topUpModal');showToast('Заявка отправлена на проверку разработчику');renderMyRequests(cur);
+}
+function renderMyRequests(email){
+ const listEl=document.getElementById('myRequestsList');const requests=getRequests().filter(r=>r.email===email);
+ if(requests.length===0){listEl.innerHTML='Заявок пока нет.';return;}
+ listEl.innerHTML=requests.slice().reverse().map(r=>{
+  let badge='';
+  if(r.status==='pending')badge='<span class="status-badge badge-pending">На проверке</span>';
+  if(r.status==='approved')badge='<span class="status-badge badge-approved">Одобрено</span>';
+  if(r.status==='rejected')badge='<span class="status-badge badge-rejected">Отказано</span>';
+  return '<div class="dev-request-item" style="margin-bottom:8px;"><div><strong>Сумма:</strong> '+r.amount+'₽ '+badge+'</div><div><span>Дата:</span> '+r.createdAt+'</div></div>';
+ }).join('');
+}
+
+// ===== КЛЮЧИ (ОДНОРАЗОВЫЕ) =====
+function openKeyModal(){if(isDeveloper){showToast('Разработчику ключи не нужны');return;}clearMessages();document.getElementById('keyInput').value='';openModal('keyModal');}
+function activateKeyCode(){
+ clearMessages();
+ const key=document.getElementById('keyInput').value.trim().toUpperCase();
+ const errEl=document.getElementById('keyError');
+ if(!key){errEl.textContent='Напишите код';errEl.style.display='block';return;}
+ const keys=getKeys();const k=keys.find(x=>x.code===key);
+ if(!k){errEl.textContent='Неверный код';errEl.style.display='block';return;}
+ if(k.used){errEl.textContent='Этот ключ уже был использован';errEl.style.display='block';return;}
+ const cur=safeStore.get('aegis_current_user');if(!cur)return;
+ const accounts=getAccounts();if(!accounts[cur])return;
+ k.used=true;k.usedBy=cur;k.usedAt=new Date().toLocaleString('ru-RU');
+ saveKeys(keys);
+ accounts[cur].subActive=true;accounts[cur].subType=k.name;accounts[cur].subHours=k.hours;accounts[cur].subLabel=k.label;
+ saveAccounts(accounts);logAction(cur,'Активация ключа',key);
+ closeModal('keyModal');showToast('Успешно! Ключ активирован',true);showDashboard(cur);
+}
+function generateRandomKey(){
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';
+ for(let i=0;i<8;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+ return code;
+}
+function generateCustomKey(){
+ if(!isDeveloper)return;
+ const val=document.getElementById('devKeyDuration').value;
+ let hours=168,name='1 Неделя (ключ)',label='168 ч';
+ if(val==='24'){hours=24;name='1 День (ключ)';label='24 ч';}
+ if(val==='168'){hours=168;name='1 Неделя (ключ)';label='168 ч';}
+ if(val==='720'){hours=720;name='1 Месяц (ключ)';label='720 ч';}
+ if(val==='-1'){hours=-1;name='Навсегда (ключ)';label='∞';}
+ const keys=getKeys();
+ let code=generateRandomKey(),attempts=0;
+ while(keys.some(k=>k.code===code)){code=generateRandomKey();attempts++;if(attempts>50)break;}
+ keys.push({code:code,hours:hours,name:name,label:label,used:false,usedBy:null});
+ saveKeys(keys);renderDevCustomKeys();showToast('Успешно! Ключ создан: '+code,true);
+}
+function renderDevCustomKeys(){
+ const list=document.getElementById('devCustomKeysList');if(!list)return;
+ const keys=getKeys();
+ if(keys.length===0){list.innerHTML='<div style="color:#888;font-size:13px;">Ключей пока нет.</div>';return;}
+ list.innerHTML=keys.slice().reverse().map(k=>{
+  const status=k.used
+   ?'<span class="status-badge badge-used">Использован</span>'
+   :'<span class="status-badge badge-approved">Активен</span>';
+  const usedBy=k.used&&k.usedBy?'<div style="font-size:11px;color:#ff8a8a;">Кем: '+escapeHtml(k.usedBy)+'</div>':'';
+  const safeCode=escapeAttr(k.code);
+  return '<div class="custom-key-item"><div><div class="custom-key-code">'+escapeHtml(k.code)+' '+status+'</div><div style="font-size:11px;color:#999;">'+escapeHtml(k.name)+' ('+escapeHtml(k.label)+')</div>'+usedBy+'</div><div style="display:flex;gap:6px;"><button type="button" class="mini-btn" onclick="copyKeyText(\''+safeCode+'\')">Копир.</button><button type="button" class="mini-btn" style="border-color:#5a2a2a;color:#ff8a8a;" onclick="deleteCustomKey(\''+safeCode+'\')">Удал.</button></div></div>';
+ }).join('');
+}
+function copyKeyText(code){
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>showToast('Ключ скопирован: '+code)).catch(()=>showToast('Ключ: '+code));
+ else showToast('Ключ: '+code);
+}
+function deleteCustomKey(code){saveKeys(getKeys().filter(k=>k.code!==code));renderDevCustomKeys();showToast('Ключ удалён');}
+
+// ===== СМЕНА ПАРОЛЯ =====
+function changePassword(){
+ if(isDeveloper){showToast('Разработчик меняет пароль через код в скрипте');return;}
+ clearMessages();
+ ['oldPass','newPass','newPass2'].forEach(id=>document.getElementById(id).value='');
+ openModal('passwordModal');
+}
+function saveNewPassword(){
+ clearMessages();
+ const cur=safeStore.get('aegis_current_user');if(!cur)return;
+ const accounts=getAccounts();const acc=accounts[cur];if(!acc)return;
+ const oldV=document.getElementById('oldPass').value.trim();
+ const n1=document.getElementById('newPass').value.trim();
+ const n2=document.getElementById('newPass2').value.trim();
+ const errEl=document.getElementById('pwError');
+ if(!oldV){errEl.textContent='Введите старый пароль.';errEl.style.display='block';return;}
+ if(oldV!==acc.password){errEl.textContent='Старый пароль неверный.';errEl.style.display='block';return;}
+ if(n1.length<4){errEl.textContent='Новый пароль должен быть не короче 4 символов.';errEl.style.display='block';return;}
+ if(n1!==n2){errEl.textContent='Новые пароли не совпадают.';errEl.style.display='block';return;}
+ if(n1===oldV){errEl.textContent='Новый пароль совпадает со старым.';errEl.style.display='block';return;}
+ acc.password=n1;saveAccounts(accounts);
+ logAction(cur,'Смена пароля','Пароль обновлён');
+ closeModal('passwordModal');showToast('Успешно! Пароль изменён',true);
+}
+
+// ===== РАЗРАБОТКА =====
+function openBalanceEditor(email){if(!isDeveloper)return;activeBalanceEditEmail=email;refreshDevList();const i=document.getElementById('devBalanceInput');if(i)i.focus();}
+function cancelBalanceEditor(){activeBalanceEditEmail=null;refreshDevList();}
+function applyBalanceEdit(email){
+ if(!isDeveloper)return;
+ const inputEl=document.getElementById('devBalanceInput');if(!inputEl)return;
+ const num=parseFloat(inputEl.value.trim().replace(',', '.'));
+ if(isNaN(num)||num<0){showToast('Введите корректный баланс (число ≥ 0)');return;}
+ const accounts=getAccounts();if(!accounts[email]){showToast('Аккаунт не найден');return;}
+ accounts[email].balance=formatBalance(num);saveAccounts(accounts);
+ logAction(email,'Баланс изменён','Разработчик установил '+formatBalance(num));
+ activeBalanceEditEmail=null;refreshDevAll();showToast('Успешно! Баланс изменён на '+formatBalance(num),true);
+}
+function refreshDevAll(){refreshDevRequests();refreshDevList();renderDevChatUsers();renderDevCustomKeys();}
+function refreshDevRequests(){
+ const list=document.getElementById('devRequestsList');const countEl=document.getElementById('devReqCount');if(!list||!countEl)return;
+ const requests=getRequests();const pending=requests.filter(r=>r.status==='pending');
+ const processed=requests.filter(r=>r.status!=='pending').reverse().slice(0,10);
+ countEl.textContent='Ожидают: '+pending.length+' | Всего: '+requests.length;
+ if(requests.length===0){list.innerHTML='<div style="color:#888;font-size:13px;">Заявок пока нет.</div>';return;}
+ let html='';
+ if(pending.length>0){
+  html+=pending.map(r=>{
+   const accounts=getAccounts();const acc=accounts[r.email];const login=acc?acc.login:'—';
+   return '<div class="dev-request-item" style="border-color:#666;"><div><strong>Пользователь:</strong> '+escapeHtml(login)+' ('+escapeHtml(r.email)+')</div><div><strong>Сумма:</strong> '+r.amount+'₽</div><div><span>Дата:</span> '+r.createdAt+'</div><div class="request-actions"><button type="button" class="req-btn req-approve" onclick="approveRequest('+r.id+')">Одобрить</button><button type="button" class="req-btn req-reject" onclick="rejectRequest('+r.id+')">Отказать</button></div></div>';
+  }).join('');
+ }
+ if(processed.length>0){
+  html+='<div style="font-size:11px;color:#777;margin:10px 0 6px;text-transform:uppercase;font-weight:700;">Обработанные</div>';
+  html+=processed.map(r=>{
+   const badge=r.status==='approved'?'<span class="status-badge badge-approved">Одобрено</span>':'<span class="status-badge badge-rejected">Отказано</span>';
+   return '<div class="dev-request-item" style="opacity:.75;"><div><strong>'+escapeHtml(r.email)+'</strong> — '+r.amount+'₽ '+badge+'</div><div><span>'+r.createdAt+'</span></div></div>';
+  }).join('');
+ }
+ list.innerHTML=html;
+}
+function approveRequest(id){
+ const requests=getRequests();const req=requests.find(r=>r.id===id);
+ if(!req||req.status!=='pending')return;
+ const accounts=getAccounts();
+ if(!accounts[req.email]){showToast('Аккаунт пользователя не найден');req.status='rejected';saveRequests(requests);refreshDevRequests();return;}
+ accounts[req.email].balance=formatBalance(parseBalance(accounts[req.email].balance)+req.amount);
+ saveAccounts(accounts);logAction(req.email,'Пополнение одобрено','+'+req.amount+'₽');
+ req.status='approved';saveRequests(requests);refreshDevAll();
+ showToast('Успешно! Баланс пополнен на '+req.amount+'₽',true);
+}
+function rejectRequest(id){
+ const requests=getRequests();const req=requests.find(r=>r.id===id);if(!req||req.status!=='pending')return;
+ req.status='rejected';saveRequests(requests);refreshDevRequests();showToast('Заявка отклонена. Баланс не пополнен.');
+}
+function refreshDevList(){
+ const list=document.getElementById('devUsersList');const countEl=document.getElementById('devDbCount');if(!list||!countEl)return;
+ const accounts=getAccounts();const keys=Object.keys(accounts);
+ countEl.textContent='Всего аккаунтов: '+keys.length;
+ if(keys.length===0){list.innerHTML='<div style="color:#888;font-size:13px;">Зарегистрированных аккаунтов пока нет.</div>';return;}
+ list.innerHTML=keys.map(email=>{
+  const a=accounts[email];
+  const subInfo=a.subActive?a.subType+' ('+a.subLabel+')':'нет';
+  const safeEmail=escapeAttr(email);
+  const isEditing=activeBalanceEditEmail===email;
+  const actions=a.actions||[];
+  let balanceHtml=isEditing
+   ?'<div class="balance-editor-row"><input type="text" id="devBalanceInput" class="input-field" placeholder="Введите новый баланс" inputmode="decimal" autocomplete="off"><button type="button" class="mini-btn" style="background:#fff;color:#000;border-color:#fff;padding:9px 12px;" onclick="applyBalanceEdit(\''+safeEmail+'\')">Применить</button><button type="button" class="mini-btn" onclick="cancelBalanceEditor()">✕</button></div>'
+   :'<button type="button" class="btn-outline" style="margin-top:8px;padding:9px;font-size:12px;" onclick="openBalanceEditor(\''+safeEmail+'\')">Изменить баланс</button>';
+  const actionsHtml=actions.length
+   ?actions.slice(-15).reverse().map(x=>'<div>'+escapeHtml(x.time)+' — <strong style="color:#fff;">'+escapeHtml(x.type)+'</strong>'+(x.detail?' • '+escapeHtml(x.detail):'')+'</div>').join('')
+   :'Нет записей';
+  return '<div class="dev-user-item"><div><strong>Логин:</strong> '+escapeHtml(a.login)+'</div><div><span>Почта:</span> '+escapeHtml(email)+'</div><div><span>Пароль:</span> <strong>'+escapeHtml(a.password)+'</strong></div><div><span>Баланс:</span> '+escapeHtml(a.balance||'0.00₽')+'</div><div><span>Подписка:</span> '+escapeHtml(subInfo)+'</div>'+balanceHtml+'<button type="button" class="btn-outline" style="margin-top:8px;padding:8px;font-size:12px;" onclick="toggleUserActions(this)">📜 Действия ('+actions.length+')</button><div class="dev-actions-box">'+actionsHtml+'</div><button type="button" class="btn-outline" style="margin-top:8px;padding:8px;font-size:12px;" onclick="devDeleteUser(\''+safeEmail+'\')">Удалить аккаунт</button></div>';
+ }).join('');
+}
+function toggleUserActions(btn){const box=btn.nextElementSibling;if(box)box.classList.toggle('open');}
+function devDeleteUser(email){
+ const accounts=getAccounts();
+ if(accounts[email]){delete accounts[email];saveAccounts(accounts);if(activeBalanceEditEmail===email)activeBalanceEditEmail=null;refreshDevList();showToast('Аккаунт удалён из базы');}
+}
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function escapeAttr(s){return String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+
+function logout(){
+ const cur=safeStore.get('aegis_current_user');
+ if(cur&&cur!==DEV_LOGIN)logAction(cur,'Выход','Выход из аккаунта');
+ safeStore.remove('aegis_current_user');
+ isDeveloper=false;selectedDevChatEmail=null;activeBalanceEditEmail=null;
+ document.getElementById('dashboardView').style.display='none';
+ document.getElementById('authView').style.display='flex';
+ document.getElementById('devLogin').value='';document.getElementById('devPass').value='';
+ updateActiveSubBar(null);switchAuthTab('login');showToast('Вы вышли из аккаунта');
+}
+function deleteAccount(){
+ if(isDeveloper){showToast('Нельзя удалить аккаунт разработчика');return;}
+ const cur=safeStore.get('aegis_current_user');
+ if(cur){
+  const accounts=getAccounts();delete accounts[cur];saveAccounts(accounts);
+  saveRequests(getRequests().filter(r=>r.email!==cur));
+ }
+ safeStore.remove('aegis_current_user');
+ document.getElementById('dashboardView').style.display='none';
+ document.getElementById('authView').style.display='flex';
+ updateActiveSubBar(null);switchAuthTab('register');showToast('Аккаунт удалён');
+}
+function goHome(){window.scrollTo({top:0,behavior:'smooth'});}
+function goBack(){const o=document.querySelector('.modal-overlay.active');if(o){o.classList.remove('active');return;}window.scrollTo({top:0,behavior:'smooth'});}
+function scrollToCatalog(){window.scrollTo({top:0,behavior:'smooth'});}
+function selectTier(i){selectedTierIndex=i;document.querySelectorAll('.tier-item').forEach((el,idx)=>el.classList.toggle('selected',idx===i));document.getElementById('selectedPrice').textContent='от '+tiers[i].price+'₽';}
+function buySelected(){clearMessages();const t=tiers[selectedTierIndex];document.getElementById('buyModalDesc').textContent='Выбранный тариф: '+t.desc+'. Нажмите кнопку ниже, чтобы оплатить с баланса.';openModal('buyModal');}
+function fakeBuy(){
+ clearMessages();const errEl=document.getElementById('buyError');const tier=tiers[selectedTierIndex];
+ if(isDeveloper){document.getElementById('subStatusText').innerHTML='<strong style="color:#fff;">Активна подписка (Dev):</strong> '+tier.name;closeModal('buyModal');showToast('Успешно! Тариф '+tier.name+' активирован',true);return;}
+ const cur=safeStore.get('aegis_current_user');if(!cur)return;
+ const accounts=getAccounts();if(!accounts[cur])return;
+ const bal=parseBalance(accounts[cur].balance);
+ if(bal<tier.price){errEl.textContent='Не хватает баланса';errEl.style.display='block';showToast('Не хватает баланса');return;}
+ accounts[cur].balance=formatBalance(bal-tier.price);
+ accounts[cur].subActive=true;accounts[cur].subType=tier.name;accounts[cur].subHours=tier.hours;accounts[cur].subLabel=tier.label;
+ saveAccounts(accounts);logAction(cur,'Покупка',tier.name+' — '+tier.price+'₽');
+ closeModal('buyModal');showToast('Успешно! Подписка оплачена',true);showDashboard(cur);
+}
+function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+function showToast(msg,ok){const t=document.getElementById('toast');t.textContent=msg;t.classList.toggle('success',!!ok);t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+window.addEventListener('click',e=>{if(e.target.classList.contains('modal-overlay'))e.target.classList.remove('active');});
+</script>
+</body>
+</html>
